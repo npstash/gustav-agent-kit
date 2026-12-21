@@ -1,0 +1,13 @@
+# Python virtual environments and bytecode
+.venv/
+
+# Generated / intermediate files
+.local_assets/
+__pycache__/
+
+# Node
+node_modules/
+
+# Atomic-write leftovers
+*.tmp
+
