@@ -48,13 +48,31 @@ The tools give the error as text and do not retry:
 ## Runtime
 
 - `run.sh` makes the runtime in `.venv/` and starts the server.
-- `run.sh --url URL` sets the base URL of the service, without `/v1`. It is necessary.
+- `run.sh install` makes the runtime and does not start the server. Run it before the first session: the first start
+  of the server can take longer than the time limit of the agent.
+- `run.sh --url URL` sets the base URL of the service, without `/v1`. The default is
+  `http://gustav_audio_service:38445`. This name exists only in the Docker network of the gustav services.
 - `run.sh --model ID` sets the model for a call with no `model`. The default is the alias `default`.
 - `run.sh --output-dir DIR` sets the folder of the text files. A relative path starts at the working folder.
 - If the working folder is not in a repository, the server does not start.
 - The server starts also when the service is not available.
 
 ## Client setup
+
+For an agent in the Docker network of the gustav services:
+
+```json
+{
+  "mcpServers": {
+    "audio-transcriber": {
+      "type": "stdio",
+      "command": "gustav-agent-kit/tools/audio-transcriber/run.sh"
+    }
+  }
+}
+```
+
+For each other agent, give the address of the service:
 
 ```json
 {

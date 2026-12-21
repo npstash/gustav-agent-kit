@@ -9,7 +9,15 @@ from mcp.server.mcpserver.exceptions import ToolError
 from mcp_types import CallToolResult
 
 from client import TranscriptionClient
-from server import NoRepositoryError, make_server, repo_root
+from server import NoRepositoryError, make_parser, make_server, repo_root
+
+
+def test_url_has_a_default() -> None:
+    assert make_parser().parse_args(args=[]).url == "http://gustav_audio_service:38445"
+
+
+def test_url_replaces_the_default() -> None:
+    assert make_parser().parse_args(args=["--url", "http://127.0.0.1:38445"]).url == "http://127.0.0.1:38445"
 
 
 def test_repo_root_finds_git_folder(tmp_path: Path) -> None:
