@@ -13,7 +13,9 @@ from pydantic import JsonValue
 
 from client import ResultWarning, Speakers, TranscriptionClient, TranscriptionError, TranscriptionRequest
 
-VERSION: str = "0.1.0"
+VERSION: str = "0.2.0"
+# The address of gustav_audio_service for a container in the same Docker network.
+DEFAULT_URL: str = "http://gustav_audio_service:38445"
 DEFAULT_MODEL: str = "default"
 
 
@@ -116,12 +118,16 @@ def make_server(client: TranscriptionClient, root: Path, default_model: str, out
     return server
 
 
-def main() -> None:
+def make_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="MCP server audio-transcriber on stdio")
-    parser.add_argument("--url", required=True, help="base URL of the transcription service without /v1, e.g. http://127.0.0.1:38445")
+    parser.add_argument("--url", default=DEFAULT_URL, help=f"base URL of the transcription service without /v1; default {DEFAULT_URL}")
     parser.add_argument("--model", default=DEFAULT_MODEL, help=f"model when a call gives none; default {DEFAULT_MODEL}")
     parser.add_argument("--output-dir", type=Path, default=None, help="folder of the saved texts; relative to the working folder")
-    args = parser.parse_args()
+    return parser
+
+
+def main() -> None:
+    args = make_parser().parse_args()
     logging.basicConfig(stream=sys.stderr, level=logging.INFO)
     root = repo_root(start=Path.cwd())
     output_dir = args.output_dir
