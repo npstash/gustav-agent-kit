@@ -14,7 +14,7 @@ from pydantic import JsonValue
 from client import ResultWarning, Speakers, TranscriptionClient, TranscriptionError, TranscriptionRequest
 
 VERSION: str = "0.2.0"
-# The address of gustav_audio_service in the Docker network of the gustav services.
+# The address of gustav_audio_service for a container in the same Docker network.
 DEFAULT_URL: str = "http://gustav_audio_service:38445"
 DEFAULT_MODEL: str = "default"
 
