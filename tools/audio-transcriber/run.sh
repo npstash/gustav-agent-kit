@@ -12,7 +12,7 @@ if [[ "$(cat "$dir/.venv/stamp.txt" 2>/dev/null)" != "$stamp" ]]; then
     "$dir/.venv/bin/python" -m pip install --quiet -r "$dir/requirements.txt"
     printf '%s\n' "$stamp" > "$dir/.venv/stamp.txt"
 fi
-# The bytecode caches of each Python of the runtime go into .local_assets/ (rule tests-and-ci).
+# The bytecode caches of each Python of the runtime go into .local_assets/.
 "$dir/.venv/bin/python" -c 'import pathlib, sys, sysconfig; pathlib.Path(sysconfig.get_paths()["purelib"], "local-assets-pycache.pth").write_text(f"import sys; sys.pycache_prefix = {sys.argv[1]!r}\n")' "$dir/.local_assets/pycache"
 if [[ "${1:-}" == "install" ]]; then
     exit 0
